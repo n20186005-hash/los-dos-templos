@@ -1,6 +1,25 @@
 // Individual historic-centre places listed in Guadalajara's municipal visitor routes.
 // The photos are Wikimedia file candidates; VerifiedPhoto handles unavailable images.
 import { nearbyProfiles } from './nearbyProfiles';
+// Use the official Google Maps URL format: place name + full street address.
+// Known Google place IDs are supplied only where matched to the exact listing.
+const placeIds: Record<string, string> = {
+  'jardin-san-francisco': 'ChIJmfC9p_CxKIQRHLrLXsn4Lvk',
+  'puente-de-las-damas': 'ChIJh8hWx0WxKIQRSOdo0mKdlao',
+};
+const mapNames: Record<string, string> = {
+  'puente-de-las-damas': 'Museo de Sitio de El Puente de las Damas',
+};
+const mapAddresses: Record<string, string> = {
+  'jardin-san-francisco': 'Calle Prisciliano Sánchez, Zona Centro, 44100 Guadalajara, Jalisco, México',
+  'puente-de-las-damas': 'Av. Cristóbal Colón 570, Zona Centro, 44180 Guadalajara, Jalisco, México',
+};
+function placeMapsUrl(p: { slug: string; name: string; address: string }): string {
+  const query = `${mapNames[p.slug] || p.name}, ${mapAddresses[p.slug] || p.address}`;
+  const id = placeIds[p.slug];
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}${id ? `&query_place_id=${encodeURIComponent(id)}` : ''}`;
+}
+
 const places = [
   {
     slug: 'jardin-san-francisco', name: 'Jardín de San Francisco', address: 'Jardín de San Francisco, Av. 16 de Septiembre, Zona Centro, Guadalajara, Jalisco, México',
@@ -96,5 +115,5 @@ export const expandedNearbyTopics = Object.fromEntries(['es', 'en', 'zh'].map((l
   const commons = (filename:string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}`;
   const images = profile.directPhoto ? [{url:profile.directPhoto,source:profile.photoSource || profile.official}] : [p.photo,profile.extraPhoto,profile.extraPhoto2].filter((s):s is string=>Boolean(s)).map(filename=>({url:commons(filename),source:commons(filename)}));
   const image = images[0]?.url || '';
-  return [p.slug,{title,description:intro,intro,sections,faq,localName:p.name,address:p.address,category:locale==='es'?categories[p.slug].es:locale==='zh'?categories[p.slug].zh:p.category,management,image,imageSource:images[0]?.source || profile.official,images,visitAdvice:access,routeAdvice:route,photoAdvice:photo,mapsUrl:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' Guadalajara Jalisco Mexico')}`,sourceUrl:profile.official}];
+  return [p.slug,{title,description:intro,intro,sections,faq,localName:p.name,address:p.address,category:locale==='es'?categories[p.slug].es:locale==='zh'?categories[p.slug].zh:p.category,management,image,imageSource:images[0]?.source || profile.official,images,visitAdvice:access,routeAdvice:route,photoAdvice:photo,mapsUrl:placeMapsUrl(p),sourceUrl:profile.official}];
 }))]));
