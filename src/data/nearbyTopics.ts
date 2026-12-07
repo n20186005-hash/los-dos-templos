@@ -7,7 +7,7 @@ const landmarks = {
     address: 'Av. 16 de Septiembre y Av. Revolución, Zona Centro, Guadalajara, Jalisco, México',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/San_Francisco_de_As%C3%ADs_-_Fachada.jpg',
     imageSource: 'https://commons.wikimedia.org/wiki/Category:Templo_de_San_Francisco_(Guadalajara)',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Templo+de+San+Francisco+de+Asis+Guadalajara+Jalisco',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Templo%20y%20Convento%20Franciscano%20de%20San%20Francisco%20de%20Asis%2C%20Av.%20Revolucion%2C%20Zona%20Centro%2C%2044100%20Guadalajara%2C%20Jalisco%2C%20Mexico&query_place_id=ChIJX28TqfCxKIQRSUuoEmxo77E',
     sourceUrl: 'https://sitiosymonumentos.cultura.gob.mx/iii-estudios-monograficos/san-francisco-13/',
   },
   'capilla-aranzazu': {
@@ -15,7 +15,7 @@ const landmarks = {
     address: 'Av. 16 de Septiembre 260, Zona Centro, 44100 Guadalajara, Jalisco, México',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Aranzaz%C3%BA_-_Fachada.jpg',
     imageSource: 'https://commons.wikimedia.org/wiki/Category:Templo_de_Nuestra_Se%C3%B1ora_de_Aranzaz%C3%BA,_Guadalajara',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Capilla+de+Nuestra+Senora+de+Aranzazu+Guadalajara+Jalisco',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Templo%20de%20Nuestra%20Senora%20de%20Aranzazu%2C%20Av.%2016%20de%20Septiembre%20260%2C%20Zona%20Centro%2C%2044100%20Guadalajara%2C%20Jalisco%2C%20Mexico',
     sourceUrl: 'https://sitiosymonumentos.cultura.gob.mx/monumentos-inmuebles-de-propiedad-federal/virgen-de-aranzazu/',
   },
 };
