@@ -290,7 +290,7 @@ export default function TopicPage({
                 );
               })}
             </div>
-            <a className="inline-block text-sm mt-6 underline underline-offset-4" style={{ color: 'var(--accent)' }} href={siteConfig.mapsShareUrl} target="_blank" rel="noopener noreferrer">{ui('mapsName')}</a>
+            <a className="inline-block text-sm mt-6 underline underline-offset-4" style={{ color: 'var(--accent)' }} href={isNearby ? topic.mapsUrl : siteConfig.mapsShareUrl} target="_blank" rel="noopener noreferrer">{isNearby ? `Google Maps · ${topic.localName}` : ui('mapsName')}</a>
           </section>
 
           {topicNote && (
